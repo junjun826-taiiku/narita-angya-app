@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { supabase } from '../../../lib/supabase/client'
+import { createClient } from '../../../lib/supabase/client'
 
 type HistoryRecord = {
   id?: string
@@ -28,6 +28,7 @@ function formatDateTime(value: string | null | undefined) {
 }
 
 export default function Pagee() {
+  const supabase = createClient()
   const [records, setRecords] = useState<HistoryRecord[]>([])
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
