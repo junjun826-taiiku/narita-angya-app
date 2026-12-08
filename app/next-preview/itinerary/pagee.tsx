@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { supabase } from '../../../lib/supabase/client'
+import { createClient } from '../../../lib/supabase/client'
 
 const itinerary = [
   {
@@ -102,6 +102,7 @@ function formatDateTime(value: string | null | undefined) {
 }
 
 export default function Pagee() {
+  const supabase = createClient()
   const [latestMap, setLatestMap] = useState<Record<string, LatestRecord>>({})
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
